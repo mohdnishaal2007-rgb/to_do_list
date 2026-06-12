@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A production-ready To-Do List application with full CRUD, filtering, and localStorage persistence." />
+  <title>TaskFlow – To-Do List App</title>
+  <link rel="stylesheet" href="todo.css" />
+</head>
+<body>
+
+  <!-- Skip navigation for keyboard/screen-reader users -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <h1 class="app-title">
+        <span aria-hidden="true">✅</span> TaskFlow
+      </h1>
+      <button
+        id="btn-dark-mode"
+        class="btn-icon"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >🌙</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" role="main">
+    <div class="container">
+
+      <!-- ── Task Input ─────────────────────────────────────── -->
+      <section class="input-section" aria-label="Add a new task">
+        <form id="task-form" novalidate>
+          <div class="input-row">
+            <label for="task-input" class="sr-only">New task</label>
+            <input
+              type="text"
+              id="task-input"
+              class="task-input"
+              placeholder="What needs to be done?"
+              maxlength="200"
+              autocomplete="off"
+              aria-required="true"
+              aria-describedby="input-hint"
+            />
+
+            <!-- Priority selector -->
+            <label for="task-priority" class="sr-only">Priority</label>
+            <select id="task-priority" class="priority-select" aria-label="Task priority">
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+
+            <!-- Due date -->
+            <label for="task-due" class="sr-only">Due date</label>
+            <input
+              type="date"
+              id="task-due"
+              class="due-input"
+              aria-label="Due date (optional)"
+            />
+
+            <button type="submit" class="btn btn-primary" id="btn-add-task">
+              <span aria-hidden="true">+</span> Add Task
+            </button>
+          </div>
+
+          <p id="input-hint" class="input-hint">
+            Press <kbd>Enter</kbd> or click <strong>Add Task</strong> to save.
+          </p>
+          <p id="input-error" class="input-error" role="alert" aria-live="assertive" hidden></p>
+        </form>
+      </section>
+
+      <!-- ── Search ─────────────────────────────────────────── -->
+      <section class="search-section" aria-label="Search tasks">
+        <label for="search-input" class="sr-only">Search tasks</label>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="🔍  Search tasks…"
+          aria-label="Search tasks"
+        />
+      </section>
+
+      <!-- ── Statistics ─────────────────────────────────────── -->
+      <section class="stats-bar" aria-label="Task statistics" aria-live="polite">
+        <span class="stat">
+          Total: <strong id="stat-total">0</strong>
+        </span>
+        <span class="stat">
+          Active: <strong id="stat-active">0</strong>
+        </span>
+        <span class="stat">
+          Completed: <strong id="stat-completed">0</strong>
+        </span>
+      </section>
+
+      <!-- ── Filter Controls ────────────────────────────────── -->
+      <nav class="filter-nav" aria-label="Filter tasks">
+        <ul class="filter-list" role="list">
+          <li>
+            <button
+              class="btn-filter active"
+              data-filter="all"
+              aria-pressed="true"
+              aria-label="Show all tasks"
+            >All</button>
+          </li>
+          <li>
+            <button
+              class="btn-filter"
+              data-filter="active"
+              aria-pressed="false"
+              aria-label="Show active tasks"
+            >Active</button>
+          </li>
+          <li>
+            <button
+              class="btn-filter"
+              data-filter="completed"
+              aria-pressed="false"
+              aria-label="Show completed tasks"
+            >Completed</button>
+          </li>
+        </ul>
+        <button id="btn-clear-completed" class="btn btn-danger-outline" aria-label="Clear all completed tasks">
+          Clear Completed
+        </button>
+      </nav>
+
+      <!-- ── Task List ──────────────────────────────────────── -->
+      <section aria-label="Task list">
+        <ul
+          id="task-list"
+          class="task-list"
+          role="list"
+          aria-label="Tasks"
+          aria-live="polite"
+          aria-relevant="additions removals"
+        ></ul>
+
+        <!-- Empty state -->
+        <div id="empty-state" class="empty-state" hidden aria-live="polite">
+          <p class="empty-icon" aria-hidden="true">📋</p>
+          <p class="empty-msg">No tasks here yet.</p>
+          <p class="empty-sub">Add your first task above!</p>
+        </div>
+      </section>
+
+    </div><!-- /.container -->
+  </main>
+
+  <footer class="app-footer" role="contentinfo">
+    <p>TaskFlow &copy; <span id="footer-year"></span> — Built with Vanilla JS</p>
+  </footer>
+
+  <script src="todo.js"></script>
+</body>
+</html>
